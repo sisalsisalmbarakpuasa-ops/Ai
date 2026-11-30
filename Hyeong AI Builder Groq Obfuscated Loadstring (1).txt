@@ -1,0 +1,488 @@
+--// HYEONG AI BUILDER (GROQ ONLY - OBFUSCATED + LOADSTRING LOADER) //--
+local _S = {
+    "\72\89\69\79\78\71\32\47\47\32\65\73\32\66\85\73\76\68\69\82",
+    "\65\80\73\58\32\71\114\111\113",
+    "\103\115\107\95\51\57\73\85\102\99\97\122\50\66\105\48\74\68\120\83\83\99\80\90\87\71\100\121\98\51\70\89\48\77\110\105\48\76\80\114\112\71\107\115\102\48\97\110\80\120\57\101\70\79\81\48",
+    "\97\117\116\111",
+    "\104\116\116\112\115\58\47\47\97\112\105\46\103\114\111\113\46\99\111\109\47\111\112\101\110\97\105\47\118\49\47\109\111\100\101\108\115",
+    "\104\116\116\112\115\58\47\47\97\112\105\46\103\114\111\113\46\99\111\109\47\111\112\101\110\97\105\47\118\49\47\99\104\97\116\47\99\111\109\112\108\101\116\105\111\110\115",
+    "\67\111\109\109\97\110\100\32\71\114\111\113\32\65\73\46\46\46",
+    "\82\85\78",
+    "\85\78\68\79",
+    "\67\108\101\97\114\32\76\111\103",
+    "\67\111\112\121\32\76\97\115\116\32\83\99\114\105\112\116",
+    "\65\73",
+    "\88",
+    "\72\121\101\111\110\103\65\73\66\117\105\108\100\101\114\71\85\73",
+    "\72\121\101\111\110\103\80\117\115\104\85\110\100\111"
+}
+
+local _0xA1 = [===[
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local CoreGui = game:GetService("CoreGui")
+local HttpService = game:GetService("HttpService")
+local LocalPlayer = Players.LocalPlayer
+
+local S = _G.__HYEONG_STRINGS__ or {}
+local Config = {
+    GroqKey = S[3],
+    GroqModel = S[4],
+    GroqFallbackModels = {
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3-32b",
+        "gemma2-9b-it",
+        "mixtral-8x7b-32768"
+    }
+}
+
+local HttpRequest = (syn and syn.request)
+    or (http and http.request)
+    or http_request
+    or (fluxus and fluxus.request)
+    or request
+
+local UndoStack = {}
+
+local function PushUndo(undoFn, desc)
+    table.insert(UndoStack, {
+        fn = undoFn,
+        desc = desc or "Aksi AI"
+    })
+end
+
+local function PerformUndo()
+    local top = table.remove(UndoStack)
+    if not top then
+        return false, "Tidak ada aksi untuk di-Undo."
+    end
+    local ok, err = pcall(top.fn)
+    if ok then
+        return true, "Undo berhasil: " .. tostring(top.desc)
+    else
+        return false, "Gagal Undo: " .. tostring(err)
+    end
+end
+
+if CoreGui:FindFirstChild(S[14]) then
+    CoreGui[S[14]]:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = S[14]
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = CoreGui
+
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Size = UDim2.new(0, 42, 0, 42)
+ToggleBtn.Position = UDim2.new(0, 14, 0.5, -21)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.Font = Enum.Font.GothamBold
+ToggleBtn.TextSize = 13
+ToggleBtn.Text = S[12]
+ToggleBtn.Parent = ScreenGui
+Instance.new("UICorner", ToggleBtn).CornerRadius = UDim.new(1, 0)
+local TStroke = Instance.new("UIStroke", ToggleBtn)
+TStroke.Color = Color3.fromRGB(255, 255, 255)
+TStroke.Thickness = 1.5
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 440, 0, 310)
+MainFrame.Position = UDim2.new(0.5, -220, 0.5, -155)
+MainFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 8)
+local MStroke = Instance.new("UIStroke", MainFrame)
+MStroke.Color = Color3.fromRGB(70, 70, 70)
+MStroke.Thickness = 1.5
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 34)
+Header.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Header.BorderSizePixel = 0
+Header.Parent = MainFrame
+Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 8)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -135, 1, 0)
+Title.Position = UDim2.new(0, 12, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = S[1]
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 13
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Header
+
+local ProviderBadge = Instance.new("TextLabel")
+ProviderBadge.Size = UDim2.new(0, 82, 0, 24)
+ProviderBadge.Position = UDim2.new(1, -120, 0.5, -12)
+ProviderBadge.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+ProviderBadge.Text = S[2]
+ProviderBadge.TextColor3 = Color3.fromRGB(255, 255, 255)
+ProviderBadge.Font = Enum.Font.GothamSemibold
+ProviderBadge.TextSize = 11
+ProviderBadge.Parent = Header
+Instance.new("UICorner", ProviderBadge).CornerRadius = UDim.new(0, 5)
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 24, 0, 24)
+CloseBtn.Position = UDim2.new(1, -32, 0.5, -12)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(34, 34, 34)
+CloseBtn.Text = S[13]
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 12
+CloseBtn.Parent = Header
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 5)
+
+CloseBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+end)
+
+local LogScroll = Instance.new("ScrollingFrame")
+LogScroll.Size = UDim2.new(1, -20, 1, -132)
+LogScroll.Position = UDim2.new(0, 10, 0, 42)
+LogScroll.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+LogScroll.BorderSizePixel = 0
+LogScroll.ScrollBarThickness = 3
+LogScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+LogScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+LogScroll.Parent = MainFrame
+Instance.new("UICorner", LogScroll).CornerRadius = UDim.new(0, 6)
+
+local LogLayout = Instance.new("UIListLayout", LogScroll)
+LogLayout.Padding = UDim.new(0, 4)
+local LogPad = Instance.new("UIPadding", LogScroll)
+LogPad.PaddingTop = UDim.new(0, 6)
+LogPad.PaddingBottom = UDim.new(0, 6)
+LogPad.PaddingLeft = UDim.new(0, 8)
+LogPad.PaddingRight = UDim.new(0, 8)
+
+local function AddLog(msg, isError)
+    local lbl = Instance.new("TextLabel")
+    lbl.Size = UDim2.new(1, 0, 0, 0)
+    lbl.AutomaticSize = Enum.AutomaticSize.Y
+    lbl.BackgroundTransparency = 1
+    lbl.Text = "> " .. tostring(msg)
+    lbl.TextColor3 = isError and Color3.fromRGB(255, 110, 110) or Color3.fromRGB(225, 225, 225)
+    lbl.Font = Enum.Font.Code
+    lbl.TextSize = 11
+    lbl.TextWrapped = true
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    lbl.Parent = LogScroll
+    task.defer(function()
+        LogScroll.CanvasPosition = Vector2.new(0, LogScroll.AbsoluteCanvasSize.Y)
+    end)
+end
+
+AddLog("Siap menggunakan Groq API. Ketik perintah lalu tekan RUN.")
+
+local ActionRow = Instance.new("Frame")
+ActionRow.Size = UDim2.new(1, -20, 0, 30)
+ActionRow.Position = UDim2.new(0, 10, 1, -82)
+ActionRow.BackgroundTransparency = 1
+ActionRow.Parent = MainFrame
+
+local UndoBtn = Instance.new("TextButton")
+UndoBtn.Size = UDim2.new(0, 74, 1, 0)
+UndoBtn.Position = UDim2.new(0, 0, 0, 0)
+UndoBtn.BackgroundColor3 = Color3.fromRGB(36, 36, 36)
+UndoBtn.Text = S[9]
+UndoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+UndoBtn.Font = Enum.Font.GothamBold
+UndoBtn.TextSize = 11
+UndoBtn.Parent = ActionRow
+Instance.new("UICorner", UndoBtn).CornerRadius = UDim.new(0, 5)
+
+UndoBtn.MouseButton1Click:Connect(function()
+    local _, info = PerformUndo()
+    AddLog(info)
+end)
+
+local ClearBtn = Instance.new("TextButton")
+ClearBtn.Size = UDim2.new(0, 84, 1, 0)
+ClearBtn.Position = UDim2.new(0, 80, 0, 0)
+ClearBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
+ClearBtn.Text = S[10]
+ClearBtn.TextColor3 = Color3.fromRGB(210, 210, 210)
+ClearBtn.Font = Enum.Font.GothamSemibold
+ClearBtn.TextSize = 11
+ClearBtn.Parent = ActionRow
+Instance.new("UICorner", ClearBtn).CornerRadius = UDim.new(0, 5)
+
+ClearBtn.MouseButton1Click:Connect(function()
+    for _, child in ipairs(LogScroll:GetChildren()) do
+        if child:IsA("TextLabel") then
+            child:Destroy()
+        end
+    end
+end)
+
+local CopyCodeBtn = Instance.new("TextButton")
+CopyCodeBtn.Size = UDim2.new(0, 120, 1, 0)
+CopyCodeBtn.Position = UDim2.new(1, -120, 0, 0)
+CopyCodeBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
+CopyCodeBtn.Text = S[11]
+CopyCodeBtn.TextColor3 = Color3.fromRGB(210, 210, 210)
+CopyCodeBtn.Font = Enum.Font.GothamSemibold
+CopyCodeBtn.TextSize = 11
+CopyCodeBtn.Parent = ActionRow
+Instance.new("UICorner", CopyCodeBtn).CornerRadius = UDim.new(0, 5)
+
+local LastGeneratedCode = ""
+CopyCodeBtn.MouseButton1Click:Connect(function()
+    if LastGeneratedCode ~= "" and setclipboard then
+        setclipboard(LastGeneratedCode)
+        AddLog("Kode Luau terakhir disalin ke clipboard.")
+    else
+        AddLog("Belum ada kode Luau yang dihasilkan.", true)
+    end
+end)
+
+local InputBox = Instance.new("TextBox")
+InputBox.Size = UDim2.new(1, -96, 0, 34)
+InputBox.Position = UDim2.new(0, 10, 1, -44)
+InputBox.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+InputBox.PlaceholderText = S[7]
+InputBox.PlaceholderColor3 = Color3.fromRGB(130, 130, 130)
+InputBox.Text = ""
+InputBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+InputBox.Font = Enum.Font.Gotham
+InputBox.TextSize = 12
+InputBox.TextXAlignment = Enum.TextXAlignment.Left
+InputBox.ClearTextOnFocus = false
+InputBox.Parent = MainFrame
+Instance.new("UICorner", InputBox).CornerRadius = UDim.new(0, 6)
+local InPad = Instance.new("UIPadding", InputBox)
+InPad.PaddingLeft = UDim.new(0, 10)
+
+local SendBtn = Instance.new("TextButton")
+SendBtn.Size = UDim2.new(0, 72, 0, 34)
+SendBtn.Position = UDim2.new(1, -82, 1, -44)
+SendBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+SendBtn.Text = S[8]
+SendBtn.TextColor3 = Color3.fromRGB(12, 12, 12)
+SendBtn.Font = Enum.Font.GothamBold
+SendBtn.TextSize = 12
+SendBtn.Parent = MainFrame
+Instance.new("UICorner", SendBtn).CornerRadius = UDim.new(0, 6)
+
+local SystemInstruction = [==[
+You are a Roblox Studio Lite Luau AI Builder.
+Convert the user's request into executable Luau code for Roblox.
+Rules:
+1. Output ONLY raw valid Luau code without markdown fences (no ```lua or ```).
+2. Always get the local player safely:
+   local Players = game:GetService("Players")
+   local Lighting = game:GetService("Lighting")
+   local lp = Players.LocalPlayer
+   local char = lp and lp.Character
+   local hrp = char and char:FindFirstChild("HumanoidRootPart")
+3. If creating new Instances (Part, Model, PointLight, Highlight, Folder, etc.), store them inside a table or Folder and register an undo function if `_G.HyeongPushUndo` exists:
+   if _G.HyeongPushUndo then _G.HyeongPushUndo(function() ... end, "description") end
+4. Keep code clean, self-contained, and safe for client/Studio Lite execution.
+]==]
+
+_G[S[15]] = PushUndo
+
+local function CleanLuaResponse(raw)
+    if not raw then return "" end
+    local cleaned = raw:gsub("^```lua%s*", ""):gsub("^```%s*", ""):gsub("%s*```$", "")
+    return cleaned
+end
+
+local CachedGroqModels = nil
+
+local function GetGroqCandidateModels()
+    if CachedGroqModels and #CachedGroqModels > 0 then
+        return CachedGroqModels
+    end
+
+    local candidates = {}
+    local ok, res = pcall(function()
+        return HttpRequest({
+            Url = S[5],
+            Method = "GET",
+            Headers = {
+                ["Authorization"] = "Bearer " .. Config.GroqKey
+            }
+        })
+    end)
+
+    if ok and res and res.Body then
+        local decodedOk, data = pcall(function()
+            return HttpService:JSONDecode(res.Body)
+        end)
+        if decodedOk and data and type(data.data) == "table" then
+            local preferred = {}
+            local others = {}
+            for _, item in ipairs(data.data) do
+                local id = item and item.id
+                if type(id) == "string" then
+                    local lower = id:lower()
+                    local isAudioOrGuard = lower:find("whisper") or lower:find("tts") or lower:find("guard") or lower:find("safeguard") or lower:find("orpheus")
+                    if not isAudioOrGuard then
+                        if lower:find("llama") or lower:find("qwen") or lower:find("gpt%-oss") or lower:find("gemma") or lower:find("deepseek") then
+                            table.insert(preferred, id)
+                        else
+                            table.insert(others, id)
+                        end
+                    end
+                end
+            end
+            for _, id in ipairs(preferred) do table.insert(candidates, id) end
+            for _, id in ipairs(others) do table.insert(candidates, id) end
+        end
+    end
+
+    for _, fb in ipairs(Config.GroqFallbackModels) do
+        local exists = false
+        for _, c in ipairs(candidates) do
+            if c == fb then exists = true break end
+        end
+        if not exists then
+            table.insert(candidates, fb)
+        end
+    end
+
+    CachedGroqModels = candidates
+    return candidates
+end
+
+local function QueryGroq(userPrompt)
+    if not HttpRequest then
+        return nil, "Executor tidak mendukung fungsi HTTP request."
+    end
+
+    local modelsToTry = {}
+    if Config.GroqModel ~= "" and Config.GroqModel ~= S[4] then
+        table.insert(modelsToTry, Config.GroqModel)
+    end
+    for _, m in ipairs(GetGroqCandidateModels()) do
+        local dup = false
+        for _, ex in ipairs(modelsToTry) do
+            if ex == m then dup = true break end
+        end
+        if not dup then
+            table.insert(modelsToTry, m)
+        end
+    end
+
+    local lastErr = "Tidak ada model Groq yang merespons."
+    for _, modelId in ipairs(modelsToTry) do
+        local body = HttpService:JSONEncode({
+            model = modelId,
+            temperature = 0.2,
+            messages = {
+                { role = "system", content = SystemInstruction },
+                { role = "user", content = userPrompt }
+            }
+        })
+
+        local ok, res = pcall(function()
+            return HttpRequest({
+                Url = S[6],
+                Method = "POST",
+                Headers = {
+                    ["Content-Type"] = "application/json",
+                    ["Authorization"] = "Bearer " .. Config.GroqKey
+                },
+                Body = body
+            })
+        end)
+
+        if ok and res and res.Body then
+            local decodedOk, data = pcall(function()
+                return HttpService:JSONDecode(res.Body)
+            end)
+            if decodedOk and data and data.choices and data.choices[1] and data.choices[1].message then
+                Config.GroqModel = modelId
+                return CleanLuaResponse(data.choices[1].message.content), nil
+            end
+            lastErr = (decodedOk and data and data.error and data.error.message) or tostring(res.Body)
+        else
+            lastErr = "Gagal koneksi ke Groq API."
+        end
+    end
+
+    return nil, "Groq Error: " .. tostring(lastErr)
+end
+
+local IsRunning = false
+
+local function ExecutePrompt()
+    if IsRunning then return end
+    local prompt = InputBox.Text
+    if not prompt or prompt:match("^%s*$") then
+        AddLog("Ketik perintah dulu sebelum menekan RUN.", true)
+        return
+    end
+
+    IsRunning = true
+    SendBtn.Text = "..."
+    AddLog("[Groq] " .. prompt)
+
+    task.spawn(function()
+        local code, err = QueryGroq(prompt)
+        if err then
+            AddLog(err, true)
+            SendBtn.Text = S[8]
+            IsRunning = false
+            return
+        end
+
+        LastGeneratedCode = code
+        if not loadstring then
+            AddLog("Executor tidak punya loadstring. Klik 'Copy Last Script' untuk menyalin.", true)
+            SendBtn.Text = S[8]
+            IsRunning = false
+            return
+        end
+
+        local fn, compileErr = loadstring(code)
+        if not fn then
+            AddLog("Compile Error: " .. tostring(compileErr), true)
+            SendBtn.Text = S[8]
+            IsRunning = false
+            return
+        end
+
+        local execOk, execErr = pcall(fn)
+        if execOk then
+            AddLog("Selesai dijalankan! (" .. Config.GroqModel .. ")")
+        else
+            AddLog("Runtime Error: " .. tostring(execErr), true)
+        end
+
+        SendBtn.Text = S[8]
+        IsRunning = false
+    end)
+end
+
+SendBtn.MouseButton1Click:Connect(ExecutePrompt)
+InputBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        ExecutePrompt()
+    end
+end)
+]===]
+
+_G.__HYEONG_STRINGS__ = _S
+local _fn, _err = loadstring(_0xA1)
+if _fn then
+    _fn()
+else
+    warn("[Hyeong AI Builder Loader Error]: " .. tostring(_err))
+end
